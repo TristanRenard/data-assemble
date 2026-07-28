@@ -1,4 +1,4 @@
-import { boolean, date, index, integer, json, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core"
+import { boolean, date, index, integer, json, numeric, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core"
 
 export const organesSchema = pgTable("organes", {
   // info
@@ -397,4 +397,60 @@ export const actesLegislatifsSchema = pgTable("actesLegislatifs", {
   lastSyncedInTypeSense: date(),
 }, (table) => [
   index("actes_legislatifs_organe_ref_index").on(table.organeRef),
+])
+
+export const documentsSchema = pgTable("documents", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  uid: varchar().notNull().unique(),
+  titrePrincipal: text(),
+  titrePrincipalCourt: text(),
+  legislature: integer(),
+  corrige: boolean(),
+  niveauCorrection: integer(),
+  typeCorrection: varchar(),
+  dateCreation: date(),
+  datePublication: date(),
+  dateDepot: date(),
+  datePublicationWeb: date(),
+  denominationStructurelle: varchar(),
+  // redacteur: varchar(),
+  rapportPublie: boolean(),
+  provenance: varchar(),
+  organeReferents: json(),
+  noticeAdoptionConforme: boolean(),
+  noticeFormule: varchar(),
+  noticeNumero: integer(),
+  dateSupression: varchar(),
+  themeIndexation: varchar(),
+  ISSN: varchar(),
+  ISBN: varchar(),
+  DIAN: varchar(),
+  nbPages: integer(),
+  prix: numeric({ precision: 10, scale: 2 }),
+  dossierRef: varchar(),
+  classificationFamilleClasseCode: varchar(),
+  classificationFamilleClasseLibelle: varchar(),
+  classificationFamilleDepotCode: varchar(),
+  classificationFamilleDepotLibelle: varchar(),
+  classificationFamilleEspeceCode: varchar(),
+  classificationFamilleEspeceLibelle: varchar(),
+  classificationSousTypeCode: varchar(),
+  classificationSousTypeLibelle: varchar(),
+  classificationSousTypeLibelleEdition: varchar(),
+  classificationStatutAdoption: varchar(),
+  classificationTypeCode: varchar(),
+  classificationTypeLibelle: varchar(),
+  auteurs: json(),
+  coSignataires: json(),
+  coSignatairesString: text(),
+  depotAmendementsSeanceAmendable: boolean(),
+  depotAmendementsSeanceDateLimiteDepot: date(),
+  amendementsCommissionComission: json(),
+  divisionsUID: json(),
+  syncedInNeo4j: boolean().default(false).notNull(),
+  lastSyncedInNeo4j: date(),
+  syncedInTypeSense: boolean().default(false).notNull(),
+  lastSyncedInTypeSense: date(),
+}, (table) => [
+  index("documents_dossier_ref_index").on(table.dossierRef),
 ])
