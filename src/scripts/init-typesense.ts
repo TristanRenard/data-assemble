@@ -1,9 +1,10 @@
 import 'dotenv/config'
 import { exit } from 'node:process'
 import { client } from '../db/db'
-import { acteursSchema, adressesSchema, organesSchema } from '../db/schema'
+import { acteursSchema, adressesSchema, mandatsSchema, organesSchema } from '../db/schema'
 import { acteursTypesenseSchema } from '../typesense/schemas/acteursSchema'
 import { adressesTypesenseSchema } from '../typesense/schemas/adressesSchema'
+import { mandatsTypesenseSchema } from '../typesense/schemas/mandatSchema'
 import { organesTypesenseSchema } from '../typesense/schemas/organesSchema'
 import { typesenseClient } from "../typesense/typesenseClient"
 
@@ -62,5 +63,20 @@ console.log("Creating acteurs collection...")
 await typesenseClient.collections().create(acteursTypesenseSchema)
 
 console.log("Acteurs collection created successfully.")
+
+
+// -- Mandats -----------------------------------------------------------------
+console.log("Resetting syncedInTypeSense flag for all mandats...")
+await pgClient.update(mandatsSchema).set({ syncedInTypeSense: false })
+
+console.log("Deleting mandats collection if it exists...")
+await typesenseClient.collections("mandats").delete().catch((err) => {
+  if (err.httpStatus !== 404) {
+    throw err
+  }
+})
+
+console.log("Creating mandats collection...")
+await typesenseClient.collections().create(mandatsTypesenseSchema)
 
 exit()

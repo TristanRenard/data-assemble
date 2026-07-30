@@ -1,6 +1,6 @@
 import type { CollectionCreateSchema } from "typesense"
 
-export const acteursTypesenseSchema: CollectionCreateSchema = {
+export const mandatsTypesenseSchema: CollectionCreateSchema = {
   name: "mandats",
   fields: [
     {
