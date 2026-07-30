@@ -23,6 +23,7 @@
     "import:qosd": "tsx src/scripts/import/import-questions-orales.ts",
     "import:qg": "tsx src/scripts/import/import-questions-gouvernements.ts",
     "import:qe": "tsx src/scripts/import/import-questions-ecrites.ts",
+    "import:amendements": "tsx src/scripts/import/import-amendements.ts",
     "init:typesense": "tsx src/scripts/init-typesense.ts",
     "sync:ts:organes": "tsx src/scripts/sync-typesense-organes.ts",
     "sync:ts:adresses": "tsx src/scripts/sync-typeSense-adresses.ts",

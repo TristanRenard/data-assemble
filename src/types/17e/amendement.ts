@@ -16,11 +16,7 @@ export const ActionSchema = z.enum([
 export type Action = z.infer<typeof ActionSchema>;
 
 
-export const LigneCreditLibelleSchema = z.enum([
-    "dont Démarches interministérielles et communication",
-    "dont titre 2",
-    "dont titre 3",
-]);
+export const LigneCreditLibelleSchema = z.string();
 export type LigneCreditLibelle = z.infer<typeof LigneCreditLibelleSchema>;
 
 
@@ -372,7 +368,7 @@ export const FluffyProgrammeSchema = z.object({
 export type FluffyProgramme = z.infer<typeof FluffyProgrammeSchema>;
 
 export const CycleDeVieSchema = z.object({
-    "dateDepot": z.string(),
+    "dateDepot": z.union([z.string(), z.null()]),
     "datePublication": z.union([z.null(), z.string()]),
     "soumisArticle40": z.string(),
     "etatDesTraitements": EtatDesTraitementsSchema,
