@@ -16,7 +16,9 @@ export const ActionSchema = z.enum([
 export type Action = z.infer<typeof ActionSchema>;
 
 
-export const LigneCreditLibelleSchema = z.string();
+export const LigneCreditLibelleSchema = z.enum([
+    "dont titre 2",
+]);
 export type LigneCreditLibelle = z.infer<typeof LigneCreditLibelleSchema>;
 
 
@@ -27,6 +29,7 @@ export type Code = z.infer<typeof CodeSchema>;
 export const EtatLibelleSchema = z.enum([
     "A discuter",
     "Discuté",
+    "effacé",
     "En traitement",
     "Irrecevable",
     "Irrecevable 40",
@@ -81,23 +84,7 @@ export const DivisionAvantAApresSchema = z.enum([
 export type DivisionAvantAApres = z.infer<typeof DivisionAvantAApresSchema>;
 
 
-export const DivisionRattacheeSchema = z.enum([
-    "ARTICLE 14",
-    "ARTICLE 17",
-    "ARTICLE 3",
-    "ARTICLE 4",
-    "ARTICLE 42",
-    "ARTICLE 43",
-    "ARTICLE 44",
-    "ARTICLE 45",
-    "ARTICLE 49",
-    "ARTICLE 5",
-    "ARTICLE 51",
-    "ARTICLE 52",
-    "ARTICLE 6",
-    "ARTICLE 7",
-    "ARTICLE PREMIER",
-]);
+export const DivisionRattacheeSchema = z.string();
 export type DivisionRattachee = z.infer<typeof DivisionRattacheeSchema>;
 
 
@@ -184,16 +171,16 @@ export const TypeAuteurSchema = z.enum([
 ]);
 export type TypeAuteur = z.infer<typeof TypeAuteurSchema>;
 
-export const PurpleLigneCreditSchema = z.object({
+export const LigneCreditElementSchema = z.object({
     "id": z.string(),
-    "libelle": LigneCreditLibelleSchema,
+    "libelle": z.string(),
     "autorisationEngagement": z.string(),
     "creditPaiement": z.string(),
     "action": ActionSchema,
 });
-export type PurpleLigneCredit = z.infer<typeof PurpleLigneCreditSchema>;
+export type LigneCreditElement = z.infer<typeof LigneCreditElementSchema>;
 
-export const FluffyLigneCreditSchema = z.object({
+export const LignesCreditsLigneCreditClassSchema = z.object({
     "id": z.string(),
     "libelle": LigneCreditLibelleSchema,
     "autorisationEngagementSupplementaire": z.string(),
@@ -202,7 +189,7 @@ export const FluffyLigneCreditSchema = z.object({
     "creditPaiementAnnule": z.string(),
     "action": ActionSchema,
 });
-export type FluffyLigneCredit = z.infer<typeof FluffyLigneCreditSchema>;
+export type LignesCreditsLigneCreditClass = z.infer<typeof LignesCreditsLigneCreditClassSchema>;
 
 export const TotalSchema = z.object({
     "supplementaire": z.string(),
@@ -306,12 +293,12 @@ export const CosignatairesSchema = z.object({
 export type Cosignataires = z.infer<typeof CosignatairesSchema>;
 
 export const PurpleLignesCreditsSchema = z.object({
-    "ligneCredit": PurpleLigneCreditSchema,
+    "ligneCredit": z.union([z.array(LigneCreditElementSchema), LigneCreditElementSchema]),
 });
 export type PurpleLignesCredits = z.infer<typeof PurpleLignesCreditsSchema>;
 
 export const FluffyLignesCreditsSchema = z.object({
-    "ligneCredit": FluffyLigneCreditSchema,
+    "ligneCredit": LignesCreditsLigneCreditClassSchema,
 });
 export type FluffyLignesCredits = z.infer<typeof FluffyLignesCreditsSchema>;
 
@@ -341,7 +328,7 @@ export const SignatairesSchema = z.object({
     "auteur": AuteurSchema,
     "cosignataires": z.union([CosignatairesSchema, z.null()]),
     "suffixe": z.union([z.null(), z.string()]),
-    "libelle": z.string(),
+    "libelle": z.union([z.null(), z.string()]),
 });
 export type Signataires = z.infer<typeof SignatairesSchema>;
 
@@ -368,7 +355,7 @@ export const FluffyProgrammeSchema = z.object({
 export type FluffyProgramme = z.infer<typeof FluffyProgrammeSchema>;
 
 export const CycleDeVieSchema = z.object({
-    "dateDepot": z.union([z.string(), z.null()]),
+    "dateDepot": z.union([z.null(), z.string()]),
     "datePublication": z.union([z.null(), z.string()]),
     "soumisArticle40": z.string(),
     "etatDesTraitements": EtatDesTraitementsSchema,
@@ -379,7 +366,7 @@ export type CycleDeVie = z.infer<typeof CycleDeVieSchema>;
 
 export const PointeurFragmentTexteSchema = z.object({
     "partieAmendableRef": z.null(),
-    "division": z.array(DivisionSchema),
+    "division": z.array(DivisionSchema).optional(),
     "amendementStandard": AmendementStandardSchema.optional(),
     "missionVisee": MissionViseeSchema.optional(),
 });
@@ -401,9 +388,9 @@ export const DispositifAmdtCreditPlfrListeProgrammesSchema = z.object({
 export type DispositifAmdtCreditPlfrListeProgrammes = z.infer<typeof DispositifAmdtCreditPlfrListeProgrammesSchema>;
 
 export const DispositifAmdtCreditPlfSchema = z.object({
-    "listeProgrammes": DispositifAmdtCreditPlfListeProgrammesSchema,
-    "soldeAE": z.string(),
-    "soldeCP": z.string(),
+    "listeProgrammes": DispositifAmdtCreditPlfListeProgrammesSchema.optional(),
+    "soldeAE": z.string().optional(),
+    "soldeCP": z.string().optional(),
     "cpEgalAe": z.string(),
 });
 export type DispositifAmdtCreditPlf = z.infer<typeof DispositifAmdtCreditPlfSchema>;
@@ -421,8 +408,8 @@ export const ContenuAuteurSchema = z.object({
     "avantAppel": z.null(),
     "exposeSommaire": z.string(),
     "annexeExposeSommaire": z.null(),
-    "dispositifAmdtCreditPLF": DispositifAmdtCreditPlfSchema.optional(),
     "dispositifAmdtCreditPLFR": DispositifAmdtCreditPlfrSchema.optional(),
+    "dispositifAmdtCreditPLF": DispositifAmdtCreditPlfSchema.optional(),
 });
 export type ContenuAuteur = z.infer<typeof ContenuAuteurSchema>;
 
@@ -440,14 +427,14 @@ export const AmendementClassSchema = z.object({
     "identification": IdentificationSchema,
     "examenRef": z.string(),
     "texteLegislatifRef": z.string(),
-    "triAmendement": z.string(),
-    "cardinaliteAmdtMultiples": z.string(),
+    "triAmendement": z.union([z.null(), z.string()]),
+    "cardinaliteAmdtMultiples": z.union([z.null(), z.string()]),
     "amendementParentRef": z.union([z.null(), z.string()]),
     "signataires": SignatairesSchema,
     "pointeurFragmentTexte": PointeurFragmentTexteSchema,
-    "corps": CorpsSchema,
+    "corps": z.union([CorpsSchema, z.null()]),
     "cycleDeVie": CycleDeVieSchema,
-    "representations": RepresentationsSchema,
+    "representations": z.union([RepresentationsSchema, z.null()]),
     "seanceDiscussionRef": z.union([z.null(), z.string()]),
     "article99": z.string(),
     "loiReference": z.union([LoiReferenceSchema, z.null()]),

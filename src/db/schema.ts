@@ -503,7 +503,7 @@ export const questionsSchema = pgTable("questions", {
 export const amendementsSchema = pgTable("amendements", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   uid: varchar().notNull().unique(),
-  triAmendement: varchar().notNull(),
+  triAmendement: varchar(),
   texteLegislatifRef: varchar().notNull(),
   seanceDiscussionRef: varchar(),
   accordGouvernementDepotHorsDelai: varchar(),
