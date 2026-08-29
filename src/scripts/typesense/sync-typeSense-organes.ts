@@ -7,7 +7,7 @@ const pgClient = await client
 
 const BATCH_SIZE = 1000
 
-const organesCount = await pgClient.select({count:count()}).from(organesSchema).where(eq(organesSchema.syncedInTypeSense, false)).then((result) => result[0].count)
+const organesCount = await pgClient.select({ count: count() }).from(organesSchema).where(eq(organesSchema.syncedInTypeSense, false)).then((result) => result[0].count)
 
 console.log(`Found ${organesCount} organes to sync in TypeSense.`)
 
@@ -27,7 +27,7 @@ while (true) {
     dateDebut: organe.dateDebut ? new Date(organe.dateDebut).getTime() : null,
     dateFin: organe.dateFin ? new Date(organe.dateFin).getTime() : null,
     dateAgrement: organe.dateAgrement ? new Date(organe.dateAgrement).getTime() : null,
-    lastSyncedInNeo4j:undefined,
+    lastSyncedInNeo4j: undefined,
     lastSyncedInTypeSense: undefined,
     syncedInNeo4j: undefined,
     syncedInTypeSense: undefined,

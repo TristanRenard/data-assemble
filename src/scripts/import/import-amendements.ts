@@ -65,12 +65,14 @@ const main = async (): Promise<void> => {
     .map((amendement) => {
       const contenuAuteurDispositifAmdtCreditPLFProgrammes = amendement.corps?.contenuAuteur?.dispositifAmdtCreditPLF?.listeProgrammes?.programme
         .map((programme) => {
+          const lignesCreditIds:number[]= []
           if (programme.lignesCredits) {
             const lignesCredit = Array.isArray(programme.lignesCredits.ligneCredit)
               ? programme.lignesCredits.ligneCredit
               : [programme.lignesCredits.ligneCredit]
 
             lignesCredit.forEach((ligneCredit) => {
+              lignesCreditIds.push(parseInt(ligneCredit.id))
               cleanLigneCredit.push({
                 ligneCreditRef: ligneCredit.id,
                 libelle: ligneCredit.libelle,
@@ -86,7 +88,7 @@ const main = async (): Promise<void> => {
             autorisationEngagement: programme.autorisationEngagement,
             creditPaiement: programme.creditPaiement,
             action: programme.action,
-            lignesCredits: programme.lignesCredits?.ligneCredit
+            lignesCredits: lignesCreditIds ? lignesCreditIds : null,
           })
 
           return programme.programmeRef
@@ -109,7 +111,7 @@ const main = async (): Promise<void> => {
             libelle: programme.libelle,
             programmeRef: programme.programmeRef,
             action: programme.action,
-            lignesCredits: programme.lignesCredits?.ligneCredit.id,
+            lignesCredits: programme.lignesCredits?.ligneCredit.id ? [parseInt(programme.lignesCredits?.ligneCredit.id)]: null,
             autorisationEngagementAnnule: programme.autorisationEngagementAnnule,
             autorisationEngagementSupplementaire: programme.autorisationEngagementSupplementaire,
             creditPaiementAnnule: programme.creditPaiementAnnule,
@@ -200,11 +202,11 @@ const main = async (): Promise<void> => {
   console.log(`Import de ${cleanAmendements.length} amendements en lots de ${TAILLE_LOT_AMENDEMENTS}...`)
   for (let i = 0; i < cleanAmendements.length; i += TAILLE_LOT_AMENDEMENTS) {
     const lot = cleanAmendements.slice(i, i + TAILLE_LOT_AMENDEMENTS)
-    await pgClient
-      .insert(amendementsSchema)
-      .values(lot)
-      .onConflictDoUpdate({ target: amendementsSchema.uid, set })
-      .execute()
+    // await pgClient
+    //   .insert(amendementsSchema)
+    //   .values(lot)
+    //   .onConflictDoUpdate({ target: amendementsSchema.uid, set })
+    //   .execute()
 
     console.log(`Lot ${i / TAILLE_LOT_AMENDEMENTS + 1} importé (${lot.length} amendements)`)
   }

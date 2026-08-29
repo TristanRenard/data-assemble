@@ -567,7 +567,7 @@ export const programmeSchema = pgTable("programmes", {
   libelle: varchar().notNull(),
   programmeRef: varchar().notNull(),
   action: varchar().notNull(),
-  lignesCredits: json(),
+  lignesCredits: integer().array(),
   creditPaiement: varchar(),
   autorisationEngagement: varchar(),
   autorisationEngagementAnnule: varchar(),
